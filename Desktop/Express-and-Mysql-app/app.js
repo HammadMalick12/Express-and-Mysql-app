@@ -39,8 +39,13 @@ app.get('/users' , (req, res) => {
 	});
 });
 app.get('/orders', (req, res) => {
-	const sql = `SELECT o.order_id u.name as Counter_name. p.name  AS Product_name, 
-		o.quantity, (o.quantity * p.price) AS total_price, o.order_date from orders o JOIN users u ON o.user_id=u.user_id
+	const sql = `
+		SELECT o.order_id,
+		u.name as Counter_name,
+		p.name  AS Product_name, 
+		o.quantity, 
+		(o.quantity * p.price) AS total_price, 
+		o.order_date from orders o JOIN users u ON o.user_id=u.user_id
 		JOIN products p ON o.product_id = p.product_id `;
 		db.query(sql, (err, results) => {
 			if(err) return res.status(500).json({ error: err.message });
